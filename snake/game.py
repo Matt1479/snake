@@ -1,3 +1,6 @@
+from snake.snake import Snake
+
+
 class Game:
     """
     View + Controller
@@ -25,9 +28,10 @@ class Game:
         EMPTY: " "
     }
 
-    def __init__(self, height: int, width: int) -> None:
+    def __init__(self, height: int, width: int, snake: Snake) -> None:
         self.height: int = height
-        self.width:int = width
+        self.width: int = width
+        self.snake: Snake = snake
     
     def board_matrix(self) -> list[list[int]]:
         """Return a 2D matrix representing the `Game`'s board."""
