@@ -3,7 +3,7 @@ from snake.snake import Snake
 from snake.game import Game
 
 
-def test_game_init():
+def test_init():
     game = Game(height=10, width=20, snake=Snake([(0, 0), (1, 0)], Direction.RIGHT))
     assert game.height == 10 and game.width == 20
 

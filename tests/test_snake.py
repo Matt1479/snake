@@ -2,7 +2,7 @@ from snake.enums import Direction
 from snake.snake import Snake
 
 
-def test_snake_init():
+def test_init():
     snake = Snake(
         init_body=[
             (0, 0),
@@ -13,7 +13,7 @@ def test_snake_init():
     assert snake.body == [(0, 0), (1, 0)] and snake.direction == Direction.RIGHT
 
 
-def test_snake_take_step():
+def test_take_step():
     snake = Snake(
         init_body=[
             (0, 0),
@@ -27,7 +27,7 @@ def test_snake_take_step():
     assert snake.body == [(1, 0), (2, 0), (3, 0)]
 
 
-def test_snake_set_direction():
+def test_set_direction():
     snake = Snake(
         init_body=[(0, 0), (1, 0)],
         init_direction=Direction.RIGHT
