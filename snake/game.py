@@ -23,23 +23,35 @@ class Game:
     """
 
     EMPTY: int = 0
+    BODY: int = 1
+    HEAD: int = 2
 
     DISPLAY_CHARS: dict[int, str] = {
-        EMPTY: " "
+        EMPTY: " ",
+        BODY: "O",
+        HEAD: "X"
     }
 
     def __init__(self, height: int, width: int, snake: Snake) -> None:
         self.height: int = height
         self.width: int = width
         self.snake: Snake = snake
-    
+
     def board_matrix(self) -> list[list[int]]:
         """Return a 2D matrix representing the `Game`'s board."""
-        
+
         matrix: list[list[int]] = [
             [Game.EMPTY for _ in range(0, self.width)] for _ in range(0, self.height)
         ]
-        
+
+        # Add `Snake`'s body to the board
+        for x, y in self.snake.body:
+            matrix[y][x] = Game.BODY
+
+        # Add `Snake`'s head to the board
+        x, y = self.snake.head()
+        matrix[y][x] = Game.HEAD
+
         return matrix
 
     def board_matrix_str(self) -> str:
@@ -53,15 +65,15 @@ class Game:
         # For every row
         for y in range(0, self.height):
             line: str = "|"
-            
+
             # For every column
             for x in range(0, self.width):
                 cell: int = matrix[y][x]
                 line += Game.DISPLAY_CHARS[cell]
-            
+
             line += "|"
             board += line + "\n"
-        
+
         board += top_and_bottom_border + "\n"
 
         return board
