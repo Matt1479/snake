@@ -20,10 +20,12 @@ def test_board_matrix_str():
     game = Game(
         height=6, width=12, snake=Snake([(2, 0), (1, 0), (0, 0)], Direction.RIGHT)
     )
+
+    B, H = Game.DISPLAY_CHARS[Game.BODY], Game.DISPLAY_CHARS[Game.HEAD]
     assert (
         game.board_matrix_str()
-        == "+------------+\n"
-        + "|OOX         |\n"
+        =="+------------+\n"
+        + "|{}{}{}         |\n".format(B, B, H)
         + "|            |\n"
         + "|            |\n"
         + "|            |\n"
