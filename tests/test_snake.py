@@ -4,25 +4,32 @@ from snake.snake import Snake
 
 def test_snake_init():
     snake = Snake(
-        init_body=[(1, 0), (0, 0)],
+        init_body=[
+            (0, 0),
+            (1, 0)
+        ],
         init_direction=Direction.RIGHT
     )
-    assert snake.body == [(1, 0), (0, 0)] and snake.direction == Direction.RIGHT
+    assert snake.body == [(0, 0), (1, 0)] and snake.direction == Direction.RIGHT
 
 
 def test_snake_take_step():
     snake = Snake(
-        init_body=[(2, 0), (1, 0), (0, 0)],
+        init_body=[
+            (0, 0),
+            (1, 0),
+            (2, 0)
+        ],
         init_direction=Direction.RIGHT
     )
     
     snake.take_step((3, 0))
-    assert snake.body == [(3, 0), (2, 0), (1, 0)]
+    assert snake.body == [(1, 0), (2, 0), (3, 0)]
 
 
 def test_snake_set_direction():
     snake = Snake(
-        init_body=[(1, 0), (0, 0)],
+        init_body=[(0, 0), (1, 0)],
         init_direction=Direction.RIGHT
     )
     
@@ -32,7 +39,7 @@ def test_snake_set_direction():
 
 def test_head():
     snake = Snake(
-        init_body=[(1, 0), (0, 0)],
+        init_body=[(0, 0), (1, 0)],
         init_direction=Direction.RIGHT
     )
 

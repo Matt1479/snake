@@ -14,17 +14,24 @@ class Snake:
         self.direction: Direction = init_direction
 
     def take_step(self, position: tuple[int, int]):
-        """Add `position` to the front of the `Snake`'s `body.
-        Pop off the back position."""
+        """
+        Add `position` to the end of the list (`Snake`'s body).
+        Remove the element at the start of list.
+        
+        Refactored to follow Queue's FIFO principle.
+        """
 
-        # self.body = [position] + self.body[0:-1]
+        # self.body = self.body[1:] + [position]
 
-        self.body.insert(0, position)
-        self.body.pop()
+        # Add to the end (top of list)
+        self.body.append(position)
+
+        # Remove from the start of list
+        self.body.pop(0)
 
     def set_direction(self, direction: Direction):
         self.direction = direction
 
     def head(self):
-        """Return the position of the front of the `Snake`'s `body`."""
-        return self.body[0]
+        """Return the position of the head (end) of the `Snake`'s `body`."""
+        return self.body[-1]
