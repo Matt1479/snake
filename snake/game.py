@@ -1,4 +1,7 @@
+from easy_getch import getch
+from snake.enums import Direction, InputChar
 from snake.snake import Snake
+from typing import Any, Union
 
 
 class Game:
@@ -32,10 +35,11 @@ class Game:
         HEAD: "X"
     }
 
-    def __init__(self, height: int, width: int, snake: Snake) -> None:
+    def __init__(self, height: int, width: int, snake: Snake):
         self.height: int = height
         self.width: int = width
         self.snake: Snake = snake
+        self.keys_pressed: dict[str, bool] = {}
 
     def board_matrix(self) -> list[list[int]]:
         """Return a 2D matrix representing the `Game`'s board."""
@@ -78,6 +82,74 @@ class Game:
 
         return board
 
-    def render(self) -> None:
-        """Prints game state to the terminal."""
+    def process_input(self, ch: str | None = None):
+        """Process player input. Execute every frame before update()."""
+        if not ch:
+            # Get input from the player
+            raw: Union[str, Any, bytes] = getch()
+
+            if isinstance(raw, bytes):
+                ch = raw.decode("utf-8").upper()
+            elif isinstance(raw, str):
+                ch = raw.upper()
+            else:
+                ch = str(raw).upper()
+
+        # Add to dictionary of keys pressed this frame
+        self.keys_pressed[ch] = True
+
+    def play(self):
+        """
+        Induce an infinite game loop:
+            Step 1: PROCESS INPUT
+                If "ESC" pressed:
+                    EXIT
+            Step 2: UPDATE GAME STATE
+            Step 3: RENDER
+        """
+        while True:
+            self.process_input()
+            if self.keys_pressed.get("\x1b"):
+                break
+
+            self.update()
+            self.render()
+
+    def render(self):
+        """Print game state to the terminal."""
         print(self.board_matrix_str(), end="")
+
+    def update(self):
+        """Update game state. Execute every frame after process_input()."""
+        # Player movement - change direction based on input
+        if (
+            self.keys_pressed.get(InputChar.UP.value)
+            and self.snake.direction != Direction.DOWN
+        ):
+            self.snake.set_direction(Direction.UP)
+
+        elif (
+            self.keys_pressed.get(InputChar.RIGHT.value)
+            and self.snake.direction != Direction.LEFT
+        ):
+            self.snake.set_direction(Direction.RIGHT)
+
+        elif (
+            self.keys_pressed.get(InputChar.DOWN.value)
+            and self.snake.direction != Direction.UP
+        ):
+            self.snake.set_direction(Direction.DOWN)
+
+        elif (
+            self.keys_pressed.get(InputChar.LEFT.value)
+            and self.snake.direction != Direction.RIGHT
+        ):
+            self.snake.set_direction(Direction.LEFT)
+
+        new_position = (
+            (self.snake.head()[0] + self.snake.direction.value[0]) % self.width,
+            (self.snake.head()[1] + self.snake.direction.value[1]) % self.height,
+        )
+        self.snake.take_step(position=new_position)
+
+        self.keys_pressed.clear()
