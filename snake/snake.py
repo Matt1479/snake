@@ -13,6 +13,13 @@ class Snake:
         self.body: list[tuple[int, int]] = init_body
         self.direction: Direction = init_direction
 
+    def head(self):
+        """Return the position of the head (end) of the `Snake`'s `body`."""
+        return self.body[-1]
+    
+    def set_direction(self, direction: Direction):
+        self.direction = direction
+        
     def take_step(self, position: tuple[int, int]):
         """
         Add `position` to the end of the list (`Snake`'s body).
@@ -28,10 +35,3 @@ class Snake:
 
         # Remove from the start of list
         self.body.pop(0)
-
-    def set_direction(self, direction: Direction):
-        self.direction = direction
-
-    def head(self):
-        """Return the position of the head (end) of the `Snake`'s `body`."""
-        return self.body[-1]
