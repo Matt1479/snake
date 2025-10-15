@@ -13,3 +13,5 @@ class InputChar(Enum):
     DOWN = "S"
     LEFT = "A"
     RIGHT = "D"
+
+    ESC = "\x1b"
