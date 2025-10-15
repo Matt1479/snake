@@ -13,6 +13,16 @@ def test_init():
     assert snake.body == [(0, 0), (1, 0)] and snake.direction == Direction.RIGHT
 
 
+def test_extend_body():
+    snake = Snake(
+        init_body=[(1, 0), (2, 0)],
+        init_direction=Direction.RIGHT
+    )
+
+    snake.extend_body((0, 0))
+    assert snake.body == [(0, 0), (1, 0), (2, 0)]
+
+
 def test_head():
     snake = Snake(
         init_body=[(0, 0), (1, 0)],
