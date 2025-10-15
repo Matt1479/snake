@@ -202,6 +202,11 @@ class Game:
         if self.snake.head() in self.snake.body[0:-1]:
             return False
 
+        # If Snake's head overlaps with an Apple
+        if self.apple is not None and (self.snake.head() == self.apple.position):
+            # Remove Apple and generate a new one in a new random location
+            self.generate_apple()
+
         # RESET
         self.key_pressed = ""
 
