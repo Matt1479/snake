@@ -1,4 +1,6 @@
 from easy_getch import getch
+import random
+from snake.apple import Apple
 from snake.enums import Direction, InputChar
 from snake.snake import Snake
 from typing import Any, Union
@@ -28,18 +30,33 @@ class Game:
     EMPTY: int = 0
     BODY: int = 1
     HEAD: int = 2
+    APPLE: int = 3
 
     DISPLAY_CHARS: dict[int, str] = {
         EMPTY: " ",
         BODY: "O",
-        HEAD: "X"
+        HEAD: "X",
+        APPLE: "*"
     }
 
-    def __init__(self, height: int, width: int, snake: Snake):
+    def __init__(
+        self,
+        height: int,
+        width: int,
+        snake: Snake,
+        seed: Union[int, float, str, bytes, bytearray, None]=None,
+        apple: Apple | None=None
+    ):
         self.height: int = height
         self.width: int = width
         self.snake: Snake = snake
+
         self.key_pressed: str = ""
+
+        # Initialize pseudo-random number generator
+        random.seed(seed)
+        
+        self.apple: Apple | None = apple
 
     def board_matrix(self) -> list[list[int]]:
         """Return a 2D matrix representing the `Game`'s board."""
@@ -81,6 +98,23 @@ class Game:
         board += top_and_bottom_border + "\n"
 
         return board
+
+
+    def generate_apple(self):
+        """Generate an `Apple` in a pseudo-random location
+        (which is not in the `Snake`'s `body`) on the board."""
+
+        while True:
+            rand_pos = (
+                random.randint(0, self.width-1),
+                random.randint(0, self.height-1)
+            )
+
+            if rand_pos not in self.snake.body:
+                break
+        
+        self.apple = Apple(position=rand_pos)
+
 
     def process_input(self, ch: str | None = None):
         """Process player input. Execute every frame before update()."""
