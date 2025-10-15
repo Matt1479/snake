@@ -141,6 +141,9 @@ class Game:
             Step 2: UPDATE GAME STATE
             Step 3: RENDER
         """
+        self.generate_apple()
+        self.render()
+
         while True:
             self.process_input()
 
