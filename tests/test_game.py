@@ -93,3 +93,15 @@ def test_update_game_over():
 
     game.process_input(ch=InputChar.UP.value)
     assert not game.update()
+
+
+def test_update_generate_apple():
+    game = Game(
+        height=6, width=12,
+        snake=Snake([(0, 0), (1, 0), (2, 0)], Direction.RIGHT),
+        apple=Apple(position=(3, 0))
+    )
+
+    game.process_input(ch=InputChar.RIGHT.value)
+    assert game.update()
+    assert game.apple is not None and game.apple.position != (3, 0)
