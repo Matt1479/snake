@@ -35,6 +35,19 @@ def test_board_matrix_str():
     )
 
 
+def test_generate_apple():
+    game = Game(
+        height=6,
+        width=12,
+        snake=Snake([(0, 0), (1, 0)], Direction.RIGHT),
+        seed=0
+    )
+
+    game.generate_apple()
+    assert game.apple is not None
+    assert game.apple.position not in game.snake.body
+
+
 def test_process_input():
     game = Game(height=6, width=12, snake=Snake([(0, 0), (1, 0)], Direction.RIGHT))
 
