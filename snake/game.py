@@ -101,7 +101,7 @@ class Game:
 
 
     def generate_apple(self):
-        """Generate an `Apple` in a pseudo-random location
+        """Generate an `Apple` in a pseudo-random position
         (which is not in the `Snake`'s `body`) on the board."""
 
         while True:
