@@ -58,6 +58,25 @@ def test_generate_apple():
     assert game.apple.position not in game.snake.body
 
 
+def test_next_position():
+    game = Game(
+        height=2,
+        width=4,
+        snake=Snake([(0, 0), (1, 0)], Direction.RIGHT)
+    )
+
+    # Regular case
+    assert game.next_position((1, 0), (1, 0)) == (2, 0)
+    # Top edge to bottom edge
+    assert game.next_position((0, 0), (0, 1)) == (0, 1)
+    # Right edge to left edge
+    assert game.next_position((3, 0), (1, 0)) == (0, 0)
+    # Bottom edge to top edge
+    assert game.next_position((0, 1), (0, 1)) == (0, 0)
+    # Left edge to right edge
+    assert game.next_position((0, 0), (-1, 0)) == (3, 0)
+
+
 def test_process_input():
     game = Game(height=6, width=12, snake=Snake([(0, 0), (1, 0)], Direction.RIGHT))
 
