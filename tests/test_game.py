@@ -1,4 +1,4 @@
-from snake.enums import Direction
+from snake.enums import InputChar, Direction
 from snake.snake import Snake
 from snake.game import Game
 
@@ -33,3 +33,19 @@ def test_board_matrix_str():
         + "|            |\n"
         + "+------------+\n"
     )
+
+
+def test_process_input():
+    game = Game(height=6, width=12, snake=Snake([(0, 0), (1, 0)], Direction.RIGHT))
+
+    game.process_input(ch=InputChar.UP.value)
+    assert game.keys_pressed.get(InputChar.UP.value)
+
+
+def test_update():
+    game = Game(height=6, width=12, snake=Snake([(0, 0), (1, 0)], Direction.UP))
+
+    game.process_input(ch=InputChar.RIGHT.value)
+    game.update()
+
+    assert game.snake.body == [(1, 0), (2, 0)]
