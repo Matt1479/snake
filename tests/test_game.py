@@ -1,3 +1,4 @@
+from snake.apple import Apple
 from snake.enums import InputChar, Direction
 from snake.snake import Snake
 from snake.game import Game
@@ -9,23 +10,32 @@ def test_init():
 
 
 def test_board_matrix():
-    game = Game(height=2, width=4, snake=Snake([(0, 0), (1, 0)], Direction.RIGHT))
+    game = Game(
+        height=2, width=4,
+        snake=Snake([(0, 0), (1, 0)], Direction.RIGHT),
+        apple=Apple(position=(2, 0))
+    )
     assert game.board_matrix() == [
-        [Game.BODY, Game.HEAD, Game.EMPTY, Game.EMPTY],
+        [Game.BODY, Game.HEAD, Game.APPLE, Game.EMPTY],
         [Game.EMPTY, Game.EMPTY, Game.EMPTY, Game.EMPTY],
     ]
 
 
 def test_board_matrix_str():
     game = Game(
-        height=6, width=12, snake=Snake([(0, 0), (1, 0), (2, 0)], Direction.RIGHT)
+        height=6, width=12,
+        snake=Snake([(0, 0), (1, 0), (2, 0)], Direction.RIGHT),
+        apple=Apple(position=(3, 0))
     )
 
-    B, H = Game.DISPLAY_CHARS[Game.BODY], Game.DISPLAY_CHARS[Game.HEAD]
+    A = Game.DISPLAY_CHARS[Game.APPLE]
+    B = Game.DISPLAY_CHARS[Game.BODY]
+    H = Game.DISPLAY_CHARS[Game.HEAD]
+    
     assert (
         game.board_matrix_str()
         =="+------------+\n"
-        + "|{}{}{}         |\n".format(B, B, H)
+        + "|{}{}{}{}        |\n".format(B, B, H, A)
         + "|            |\n"
         + "|            |\n"
         + "|            |\n"
