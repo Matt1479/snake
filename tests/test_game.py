@@ -42,7 +42,14 @@ def test_process_input():
     assert game.key_pressed == InputChar.UP.value
 
 
-def test_update_position():
+def test_update_esc_exit():
+    game = Game(height=6, width=12, snake=Snake([(0, 0), (1, 0)], Direction.UP))
+
+    game.process_input(ch=InputChar.ESC.value)
+    assert not game.update()
+
+
+def test_update_snake_position():
     game = Game(height=6, width=12, snake=Snake([(0, 0), (1, 0)], Direction.UP))
 
     game.process_input(ch=InputChar.RIGHT.value)
