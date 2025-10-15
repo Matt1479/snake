@@ -112,14 +112,15 @@ class Game:
             if self.key_pressed == "\x1b":
                 break
 
-            self.update()
+            if not self.update():
+                break
             self.render()
 
     def render(self):
         """Print game state to the terminal."""
         print(self.board_matrix_str(), end="")
 
-    def update(self):
+    def update(self) -> bool:
         """Update game state. Execute every frame after process_input()."""
         # Player movement - change direction based on input
         if (
@@ -152,4 +153,11 @@ class Game:
         )
         self.snake.take_step(position=new_position)
 
+        # If `Snake`'s `head` overlaps with its `body`, then it's game over
+        if self.snake.head() in self.snake.body[0:-1]:
+            return False
+
+        # RESET
         self.key_pressed = ""
+
+        return True
