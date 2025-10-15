@@ -120,6 +120,15 @@ class Game:
         
         self.apple = Apple(position=rand_pos)
 
+    def next_position(
+        self, position: tuple[int, int], step: tuple[int, int]
+    ) -> tuple[int, int]:
+        """Calculate next position with position + step."""
+        
+        return (
+            (position[0] + step[0]) % self.width,
+            (position[1] + step[1]) % self.height
+        )
 
     def process_input(self, ch: str | None = None):
         """Process player input. Execute every frame before update()."""
@@ -192,11 +201,9 @@ class Game:
         ):
             self.snake.set_direction(Direction.LEFT)
 
-        new_position = (
-            (self.snake.head()[0] + self.snake.direction.value[0]) % self.width,
-            (self.snake.head()[1] + self.snake.direction.value[1]) % self.height,
+        self.snake.take_step(
+            position=self.next_position(self.snake.head(), self.snake.direction.value)
         )
-        self.snake.take_step(position=new_position)
 
         # If `Snake`'s `head` overlaps with its `body`, then it's game over
         if self.snake.head() in self.snake.body[0:-1]:
