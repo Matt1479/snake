@@ -109,11 +109,10 @@ class Game:
         """
         while True:
             self.process_input()
-            if self.key_pressed == "\x1b":
-                break
 
             if not self.update():
                 break
+
             self.render()
 
     def render(self):
@@ -122,6 +121,10 @@ class Game:
 
     def update(self) -> bool:
         """Update game state. Execute every frame after process_input()."""
+        # If "ESC" key was pressed, exit
+        if self.key_pressed == InputChar.ESC.value:
+            return False
+
         # Player movement - change direction based on input
         if (
             self.key_pressed == InputChar.UP.value
