@@ -39,7 +39,7 @@ class Game:
         self.height: int = height
         self.width: int = width
         self.snake: Snake = snake
-        self.keys_pressed: dict[str, bool] = {}
+        self.key_pressed: str = ""
 
     def board_matrix(self) -> list[list[int]]:
         """Return a 2D matrix representing the `Game`'s board."""
@@ -95,8 +95,8 @@ class Game:
             else:
                 ch = str(raw).upper()
 
-        # Add to dictionary of keys pressed this frame
-        self.keys_pressed[ch] = True
+        # Assign `ch` to key pressed this frame
+        self.key_pressed = ch
 
     def play(self):
         """
@@ -109,7 +109,7 @@ class Game:
         """
         while True:
             self.process_input()
-            if self.keys_pressed.get("\x1b"):
+            if self.key_pressed == "\x1b":
                 break
 
             self.update()
@@ -123,25 +123,25 @@ class Game:
         """Update game state. Execute every frame after process_input()."""
         # Player movement - change direction based on input
         if (
-            self.keys_pressed.get(InputChar.UP.value)
+            self.key_pressed == InputChar.UP.value
             and self.snake.direction != Direction.DOWN
         ):
             self.snake.set_direction(Direction.UP)
 
         elif (
-            self.keys_pressed.get(InputChar.RIGHT.value)
+            self.key_pressed == InputChar.RIGHT.value
             and self.snake.direction != Direction.LEFT
         ):
             self.snake.set_direction(Direction.RIGHT)
 
         elif (
-            self.keys_pressed.get(InputChar.DOWN.value)
+            self.key_pressed == InputChar.DOWN.value
             and self.snake.direction != Direction.UP
         ):
             self.snake.set_direction(Direction.DOWN)
 
         elif (
-            self.keys_pressed.get(InputChar.LEFT.value)
+            self.key_pressed == InputChar.LEFT.value
             and self.snake.direction != Direction.RIGHT
         ):
             self.snake.set_direction(Direction.LEFT)
@@ -152,4 +152,4 @@ class Game:
         )
         self.snake.take_step(position=new_position)
 
-        self.keys_pressed.clear()
+        self.key_pressed = ""

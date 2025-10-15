@@ -39,7 +39,7 @@ def test_process_input():
     game = Game(height=6, width=12, snake=Snake([(0, 0), (1, 0)], Direction.RIGHT))
 
     game.process_input(ch=InputChar.UP.value)
-    assert game.keys_pressed.get(InputChar.UP.value)
+    assert game.key_pressed == InputChar.UP.value
 
 
 def test_update():
