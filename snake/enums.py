@@ -6,3 +6,10 @@ class Direction(Enum):
     RIGHT = (1, 0)
     DOWN = (0, 1)
     LEFT = (-1, 0)
+
+
+class InputChar(Enum):
+    UP = "W"
+    DOWN = "S"
+    LEFT = "A"
+    RIGHT = "D"
