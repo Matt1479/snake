@@ -214,6 +214,14 @@ class Game:
             # Remove Apple and generate a new one in a new random location
             self.generate_apple()
 
+            # Extend the `Snake`'s `body` by return value of `next_position`
+            self.snake.extend_body(
+                position=self.next_position(
+                    self.snake.body[0],
+                    (-self.snake.direction.value[0], -self.snake.direction.value[1]),
+                )
+            )
+
         # RESET
         self.key_pressed = ""
 
