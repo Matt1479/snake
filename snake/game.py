@@ -66,12 +66,17 @@ class Game:
         ]
 
         # Add `Snake`'s body to the board
-        for x, y in self.snake.body:
-            matrix[y][x] = Game.BODY
+        for snk_x, snk_y in self.snake.body:
+            matrix[snk_y][snk_x] = Game.BODY
 
         # Add `Snake`'s head to the board
-        x, y = self.snake.head()
-        matrix[y][x] = Game.HEAD
+        snk_head_x, snk_head_y = self.snake.head()
+        matrix[snk_head_y][snk_head_x] = Game.HEAD
+
+        if self.apple is not None:
+            # Add `Apple` to the board
+            apl_x, apl_y = self.apple.position
+            matrix[apl_y][apl_x] = Game.APPLE
 
         return matrix
 
