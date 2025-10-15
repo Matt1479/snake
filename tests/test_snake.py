@@ -13,18 +13,13 @@ def test_init():
     assert snake.body == [(0, 0), (1, 0)] and snake.direction == Direction.RIGHT
 
 
-def test_take_step():
+def test_head():
     snake = Snake(
-        init_body=[
-            (0, 0),
-            (1, 0),
-            (2, 0)
-        ],
+        init_body=[(0, 0), (1, 0)],
         init_direction=Direction.RIGHT
     )
-    
-    snake.take_step((3, 0))
-    assert snake.body == [(1, 0), (2, 0), (3, 0)]
+
+    assert snake.head() == (1, 0)
 
 
 def test_set_direction():
@@ -37,10 +32,15 @@ def test_set_direction():
     assert snake.direction == Direction.LEFT
 
 
-def test_head():
+def test_take_step():
     snake = Snake(
-        init_body=[(0, 0), (1, 0)],
+        init_body=[
+            (0, 0),
+            (1, 0),
+            (2, 0)
+        ],
         init_direction=Direction.RIGHT
     )
-
-    assert snake.head() == (1, 0)
+    
+    snake.take_step((3, 0))
+    assert snake.body == [(1, 0), (2, 0), (3, 0)]
