@@ -57,6 +57,7 @@ class Game:
         random.seed(seed)
         
         self.apple: Apple | None = apple
+        self.score: int = 0
 
     def board_matrix(self) -> list[list[int]]:
         """Return a 2D matrix representing the `Game`'s board."""
@@ -221,6 +222,9 @@ class Game:
                     (-self.snake.direction.value[0], -self.snake.direction.value[1]),
                 )
             )
+
+            # Increment score by 1
+            self.score += 1
 
         # RESET
         self.key_pressed = ""
