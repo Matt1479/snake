@@ -3,7 +3,7 @@ from utils.settings import Settings
 
 def test_init():
     settings = Settings(height=2, width=4, seed=None)
-    assert settings.height == 2 and settings.width == 4 and settings.seed == None
+    assert settings.height == 2 and settings.width == 4 and settings.seed is None
 
 
 def test_mid_x_pass_float_return_int():
