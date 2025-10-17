@@ -1,6 +1,6 @@
 class Apple:
     """
-    Model
+    Model (data).
 
     Responsible for storing `Apple`'s position on the board.
     """

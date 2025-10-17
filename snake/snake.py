@@ -3,7 +3,7 @@ from snake.enums import Direction
 
 class Snake:
     """
-    Model
+    Model (data).
 
     Responsible for storing `Snake`'s location on the board and which direction
     it is heading.
