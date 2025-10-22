@@ -6,12 +6,14 @@ class Message:
     figlet: Figlet = Figlet(font="Big")
 
     @classmethod
-    def body_str(cls, msg: str | list[str]) -> str:
+    def body_str(cls, msg: str | list[str] | dict) -> str:
         """Return msg (body) as a formatted string."""
         if isinstance(msg, str):
             return msg + "\n"
         elif isinstance(msg, list) and all(isinstance(_, str) for _ in msg):
             return "\n".join([s for s in msg]) + "\n"
+        elif isinstance(msg, dict):
+            return "\n".join([f"{k}: {v}" for k, v in msg.items()]) + "\n"
         else:
             raise TypeError("body must be a str or a list of str.")
 
