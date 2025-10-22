@@ -15,6 +15,23 @@ def test_body_str_as_list_of_str():
     )
 
 
+def test_body_str_as_dict():
+    assert (
+        Message.body_str(
+            {
+                "n": "New game",
+                "l": "Load game",
+                "v": "View high-score leaderboard",
+                "e": "Exit",
+            }
+        )
+        == "n: New game\n"
+        + "l: Load game\n"
+        + "v: View high-score leaderboard\n"
+        + "e: Exit\n"
+    )
+
+
 def test_body_str_invalid_type():
     with pytest.raises(TypeError):
         Message.body_str(0000) # type: ignore
