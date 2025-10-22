@@ -33,7 +33,7 @@ class Message:
         cls,
         header: str | None = None,
         head: str | None = None,
-        body: str | list[str] | None = None,
+        body: str | list[str] | dict | None = None,
     ):
         """Render header, head, body."""
         if header is None and head is None and body is None:
