@@ -6,6 +6,7 @@ from snake.enums import Direction, InputChar
 from snake.game import Game
 from snake.player import Player
 from snake.snake import Snake
+from utils.message import Message
 from utils.settings import Settings
 
 
@@ -44,6 +45,12 @@ def main():
 
     # Get command-line args
     args = parser.parse_args()
+
+    # Print greeting
+    Message.render(
+        header="Snake", head="Welcome to Snake!", body="Press Enter to start..."
+    )
+    input()
 
     # Initialize settings
     settings: Settings = Settings(
