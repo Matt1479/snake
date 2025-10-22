@@ -12,8 +12,7 @@ from utils.settings import Settings
 
 MENU_OPTIONS = {
     "start": {
-        "n": "New game",
-        "l": "Load game",
+        "s": "Start game",
         "v": "View high-score leaderboard",
         "e": "Exit"
     }
@@ -40,10 +39,10 @@ def main():
     # Settings argument group: height, width, seed
     st_group = parser.add_argument_group("settings")
     st_group.add_argument(
-        "-ht", "--height", default=13, help="Board's height.", type=int
+        "-ht", "--height", default=15, help="Board's height.", type=int
     )
     st_group.add_argument(
-        "-wd", "--width", default=25, help="Board's width.", type=int
+        "-wd", "--width", default=30, help="Board's width.", type=int
     )
     st_group.add_argument(
         "-sd",
@@ -63,60 +62,82 @@ def main():
         seed=args.seed
     )
 
+    # Initialize Game, Board, Player
+    game: Game = Game(
+        board=Board(
+            height=settings.height,
+            width=settings.width,
+            snake=Snake(
+                [
+                    (settings.mid_x() - 1, settings.mid_y()),
+                    (settings.mid_x(), settings.mid_y()),
+                ],
+                Direction.RIGHT,
+            ),
+            seed=settings.seed,
+        ),
+        player=Player(),
+    )
+
     # Print greeting
     Message.render(
-        header="Snake", head="Welcome to Snake!", body="Press Enter to start..."
+        header="Snake", head="Welcome!", body="Press Enter to start..."
     )
+    # Wait for input, e.g. enter
     input()
-
-    # Print start menu, options
-    Message.render(
-        header="Start Menu",
-        head="Options",
-        body=MENU_OPTIONS["start"]
-    )
     
-    # Get input from the user and make a decision based on it
-    match input("Your choice: ").lower():
-        case "n":
-            # TODO: Game menu
+    while True:
+        # Print main menu, options
+        Message.render(
+            header="Main Menu",
+            head="Options",
+            body=MENU_OPTIONS["start"]
+        )
 
-            # Initialize game
-            game: Game = Game(
-                board=Board(
-                    height=settings.height,
-                    width=settings.width,
-                    snake=Snake(
-                        [
-                            (settings.mid_x() - 1, settings.mid_y()),
-                            (settings.mid_x(), settings.mid_y()),
-                        ],
-                        Direction.RIGHT,
-                    ),
-                    seed=settings.seed,
-                ),
-                player=Player(),
-            )
-            game.play()
+        # Get input from the user and make a decision based on it
+        match input("Your choice: ").lower():
+            case "s":
+                # Print game menu, options
+                Message.render(
+                    header="How to Play",
+                    body=[
+                        "Eat as many apples as you can without running into your tail.",
+                        "",
+                        "Use W, S, A, D to move up, down, left, or right.",
+                        "Press ESC to exit the game.",
+                        "",
+                        "Press Enter to start..."
+                    ]
+                )
+                # Wait for input, e.g. enter
+                input()
 
-            if game.player.key_pressed != InputChar.ESC.value:
-                print("Score:", game.score)
-        
-        case "l":
-            # TODO: Load game
-            ...
-        
-        case "v":
-            # TODO: View high-score leaderboard
-            ...
-        
-        case "e":
-            # TODO: Exit
-            ...
-        
-        case _:
-            # TODO: Default
-            ...
+                game.play()
+
+                if game.player.key_pressed == InputChar.ESC.value:
+                    break
+
+                Message.render(
+                    header="Game Over",
+                    body=[
+                        f"Score: {game.score}",
+                        "",
+                        "Press Enter to continue..."
+                    ]
+                )
+                # Wait for input, e.g. enter
+                input()
+            
+            case "v":
+                # TODO: View high-score leaderboard
+                ...
+            
+            case "e":
+                break
+            
+            case _:
+                # TODO: Default
+                ...
     
     # Success
     sys.exit(0)
