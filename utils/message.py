@@ -4,17 +4,6 @@ from pyfiglet import Figlet
 class Message:
     char: str = "="
     figlet: Figlet = Figlet(font="Big")
-    
-    @classmethod
-    def header_str(cls, msg: str) -> str:
-        """Return msg (header) as a FigletString."""
-        return cls.figlet.renderText(msg)
-    
-    @classmethod
-    def head_str(cls, msg: str) -> str:
-        """Return msg (head) as a formatted string."""
-        top_bottom = cls.char * len(msg)
-        return top_bottom + "\n" + msg + "\n" + top_bottom + "\n"
 
     @classmethod
     def body_str(cls, msg: str | list[str]) -> str:
@@ -27,17 +16,32 @@ class Message:
             raise TypeError("body must be a str or a list of str.")
 
     @classmethod
-    def render(cls, header: str | None=None, head: str | None=None, body: str | list[str] | None=None):
+    def head_str(cls, msg: str) -> str:
+        """Return msg (head) as a formatted string."""
+        top_bottom = cls.char * len(msg)
+        return top_bottom + "\n" + msg + "\n" + top_bottom + "\n"
+
+    @classmethod
+    def header_str(cls, msg: str) -> str:
+        """Return msg (header) as a FigletString."""
+        return cls.figlet.renderText(msg)
+
+    @classmethod
+    def render(
+        cls,
+        header: str | None = None,
+        head: str | None = None,
+        body: str | list[str] | None = None,
+    ):
         """Render header, head, body."""
         if header is None and head is None and body is None:
             raise ValueError("At least one argument should have a value.")
 
         if header is not None:
             print(cls.header_str(header), end="")
-        
+
         if head is not None:
             print(cls.head_str(head), end="")
-        
+
         if body is not None:
             print(cls.body_str(body), end="")
-    
