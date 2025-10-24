@@ -117,6 +117,7 @@ def main():
                 if game.player.key_pressed == InputChar.ESC.value:
                     break
 
+                # Print game over message
                 Message.render(
                     header="Game Over",
                     body=[
@@ -138,7 +139,11 @@ def main():
             case _:
                 print("Invalid option.")
     
-    # TODO: Exit message
+    # Print exit message
+    Message.render(
+        header="Goodbye !",
+        body="Thanks for using Snake!"
+    )
 
     # Success
     sys.exit(0)
