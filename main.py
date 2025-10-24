@@ -97,7 +97,7 @@ def main():
         # Get input from the user and make a decision based on it
         match input("Your choice: ").lower():
             case "s":
-                # Print game menu, options
+                # Print game instructions, options
                 Message.render(
                     header="How to Play",
                     body=[
@@ -136,9 +136,10 @@ def main():
                 break
             
             case _:
-                # TODO: Default
-                ...
+                print("Invalid option.")
     
+    # TODO: Exit message
+
     # Success
     sys.exit(0)
 
