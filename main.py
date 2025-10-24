@@ -123,7 +123,7 @@ def main():
                     body=[
                         f"Score: {game.score}",
                         "",
-                        "Press Enter to continue..."
+                        "Press Enter to return to the main menu"
                     ]
                 )
                 # Wait for input, e.g. enter
