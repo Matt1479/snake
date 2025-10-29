@@ -66,22 +66,39 @@ class JsonRepository:
     
     def delete(self, id: int) -> dict[str, Any] | None:
         """Delete a `game` by `id` and return it. If it doesn't exist, return None."""
-        return self.games.pop(id) if len(self.games) - 1 >= id else None
+        for game in self.games:
+            if game["id"] == id:
+                tmp = {
+                    "date": game["date"],
+                    "id": game["id"],
+                    "score": game["score"]
+                }
+
+                self.games.remove(game)
+                
+                return tmp
+        
+        return None
     
     def update(self, id: int, score: int) -> dict[str, Any] | None:
         """
         Update a `game`'s `score` by `id` and return it.
         If it doesn't exist, return None.
         """
-        if len(self.games) - 1 >= id:
-            self.games[id]["score"] = score
-            return self.games[id]
-        else:
-            return None
+        for game in self.games:
+            if game["id"] == id:
+                game["score"] = score
+                return game
+        
+        return None
     
     def get(self, id: int) -> dict[str, Any] | None:
         """Return `game` if it exists, else None."""
-        return self.games[id] if len(self.games) - 1 >= id else None
+        for game in self.games:
+            if game["id"] == id:
+                return game
+        
+        return None
 
     def get_all(self) -> list | list[dict[str, Any]]:
         """Return `self.games` or an empty list if no `self.games`."""
