@@ -77,9 +77,24 @@ def test_get():
     ...
 
 
-def test_get_all():
-    # TODO
-    ...
+def test_get_all_returns_empty_list():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/empty.json")
+
+    # Overwrite
+    repo.games = []
+    assert repo.get_all() == []
+
+
+def test_get_all_returns_list_of_dictionaries():
+    data = [
+        {"date": "1970-01-01", "id": 0, "score": 5},
+        {"date": "1970-01-02", "id": 1, "score": 10}
+    ]
+
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
+    # Overwrite
+    repo.games = data
+    assert repo.get_all() == data
 
 
 def test_get_new_id_zero():
