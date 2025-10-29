@@ -65,9 +65,9 @@ class JsonRepository:
             "score": score
         })
     
-    def delete(self):
-        # TODO
-        ...
+    def delete(self, id: int) -> dict[str, Any] | None:
+        """Delete a `game` by `id` and return it. If it doesn't exist, return None."""
+        return self.games.pop(id) if len(self.games) - 1 >= id else None
     
     def update(self):
         # TODO
