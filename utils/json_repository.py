@@ -12,8 +12,8 @@ class JsonRepository:
     Methods:
     
     [x] File I/O:
-        - [x] load_from_file()              READ
-        - [x] save_to_file()                CREATE
+        - [x] load_from_file()          READ
+        - [x] save_to_file()            CREATE
 
     Operations on data:
         - add(game)                     CREATE
@@ -21,9 +21,9 @@ class JsonRepository:
         - update(id)                    UPDATE
 
     Getters:
-        - [x] get(id)                       READ
+        - get(id)                       READ
         - get_all()                     READ
-        - get_new_id()                  READ
+        - [x] get_new_id()              READ
     """
 
     def __init__(self, filename: str):
@@ -75,4 +75,8 @@ class JsonRepository:
         ...
     
     def get_new_id(self) -> int:
+        """Return 1 + highest game id, or 0 if no `self.games`."""
+        if not self.games or len(self.games) == 0:
+            return 0
+        
         return 1 + max([game["id"] for game in self.games])
