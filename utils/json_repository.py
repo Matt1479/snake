@@ -17,8 +17,8 @@ class JsonRepository:
         - [x] save_to_file()            CREATE
 
     Operations on data:
-        - [x] add(game)                     CREATE
-        - delete(id)                    DELETE
+        - [x] add(game)                 CREATE
+        - [x] delete(id)                DELETE
         - update(id)                    UPDATE
 
     Getters:
@@ -69,9 +69,15 @@ class JsonRepository:
         """Delete a `game` by `id` and return it. If it doesn't exist, return None."""
         return self.games.pop(id) if len(self.games) - 1 >= id else None
     
-    def update(self):
-        # TODO
-        ...
+    def update(self, id: int, score: int) -> dict[str, Any] | None:
+        """
+        Update a `game`'s `score` by `id` and return it.
+        If it doesn't exist, return None.
+        """
+        if len(self.games) - 1 >= id:
+            return self.games[id].update({"score": score})
+        else:
+            return None
     
     def get(self, id: int) -> dict[str, Any] | None:
         """Return `game` if it exists, else None."""
