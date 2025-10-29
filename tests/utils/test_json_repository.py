@@ -95,7 +95,7 @@ def test_delete_invalid():
     repo = JsonRepository(f"{TESTS_DATA_DIR}/empty.json")
     assert repo.games == []
 
-    assert repo.delete(id=0) == None
+    assert repo.delete(id=0) is None
 
 
 def test_delete_valid():
