@@ -1,3 +1,4 @@
+from datetime import datetime
 from utils.json_repository import JsonRepository
 
 TESTS_DATA_DIR = "tests/data"
@@ -58,8 +59,36 @@ def test_save_to_file_success():
 
 
 def test_add():
-    # TODO
-    ...
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/empty.json")
+    # Make sure it's an empty list
+    assert repo.games == []
+
+    # Add a game
+    repo.add(score=5)
+
+    # Make sure it was added
+    assert repo.games == [{
+        "date": datetime.now().strftime("%Y-%m-%d"),
+        "id": 0,
+        "score": 5
+    }]
+
+    # Add a game, again
+    repo.add(score=10)
+
+    # Make sure both were added
+    assert repo.games == [
+        {
+            "date": datetime.now().strftime("%Y-%m-%d"),
+            "id": 0,
+            "score": 5
+        },
+        {
+            "date": datetime.now().strftime("%Y-%m-%d"),
+            "id": 1,
+            "score": 10
+        }
+    ]
 
 
 def test_delete():
