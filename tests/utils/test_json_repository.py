@@ -82,7 +82,16 @@ def test_get_all():
     ...
 
 
-def test_get_new_id():
+def test_get_new_id_zero():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
+
+    # Overwrite
+    repo.games = []
+
+    assert repo.get_new_id() == 0
+
+
+def test_get_new_id_increment():
     repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
 
     # Overwrite
