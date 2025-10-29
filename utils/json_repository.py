@@ -74,7 +74,8 @@ class JsonRepository:
         If it doesn't exist, return None.
         """
         if len(self.games) - 1 >= id:
-            return self.games[id].update({"score": score})
+            self.games[id]["score"] = score
+            return self.games[id]
         else:
             return None
     
