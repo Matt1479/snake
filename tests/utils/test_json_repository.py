@@ -106,9 +106,18 @@ def test_delete_valid():
     assert repo.games == []
 
 
-def test_update():
-    # TODO
-    ...
+def test_update_invalid():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/empty.json")
+    assert repo.games == []
+
+    assert repo.update(0, 10) is None
+
+
+def test_update_valid():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
+    assert repo.games == [{"date": "1970-01-01", "id": 0, "score": 5}]
+
+    assert repo.update(0, 10) == {"date": "1970-01-01", "id": 0, "score": 5}
 
 
 def test_get_returns_none():
