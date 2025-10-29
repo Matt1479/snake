@@ -1,3 +1,4 @@
+from datetime import datetime
 import json
 import os
 
@@ -16,12 +17,12 @@ class JsonRepository:
         - [x] save_to_file()            CREATE
 
     Operations on data:
-        - add(game)                     CREATE
+        - [x] add(game)                     CREATE
         - delete(id)                    DELETE
         - update(id)                    UPDATE
 
     Getters:
-        - get(id)                       READ
+        - [x] get(id)                   READ
         - [x] get_all()                 READ
         - [x] get_new_id()              READ
     """
@@ -53,9 +54,16 @@ class JsonRepository:
         
         return True
 
-    def add(self):
-        # TODO
-        ...
+    def add(self, score: int):
+        """Add `game` to `self.games`."""
+        if not self.games:
+            self.games = []
+        
+        self.games.append({
+            "date": datetime.now().strftime("%Y-%m-%d"),
+            "id": self.get_new_id(),
+            "score": score
+        })
     
     def delete(self):
         # TODO
