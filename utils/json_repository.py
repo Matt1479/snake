@@ -11,9 +11,9 @@ class JsonRepository:
 
     Methods:
     
-    File I/O:
-        - load_from_file()              READ
-        - save_to_file()                CREATE
+    [x] File I/O:
+        - [x] load_from_file()              READ
+        - [x] save_to_file()                CREATE
 
     Operations on data:
         - add(game)                     CREATE
@@ -21,7 +21,7 @@ class JsonRepository:
         - update(id)                    UPDATE
 
     Getters:
-        - get(id)                       READ
+        - [x] get(id)                       READ
         - get_all()                     READ
         - get_new_id()                  READ
     """
@@ -52,3 +52,27 @@ class JsonRepository:
             json.dump(self.games, f, indent=4, sort_keys=True)
         
         return True
+
+    def add(self):
+        # TODO
+        ...
+    
+    def delete(self):
+        # TODO
+        ...
+    
+    def update(self):
+        # TODO
+        ...
+    
+    def get(self):
+        # TODO
+        ...
+    
+
+    def get_all(self):
+        # TODO
+        ...
+    
+    def get_new_id(self) -> int:
+        return 1 + max([game["id"] for game in self.games])
