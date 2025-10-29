@@ -72,13 +72,13 @@ def test_update():
     ...
 
 
-def test_get_none():
+def test_get_returns_none():
     repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
 
     assert repo.get(10) is None
 
 
-def test_get_dictionary():
+def test_get_returns_dictionary():
     repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
 
     assert repo.get(0) == {"date": "1970-01-01", "id": 0, "score": 5}
