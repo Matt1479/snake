@@ -1,0 +1,57 @@
+from utils.json_repository import JsonRepository
+
+TESTS_DATA_DIR = "tests/data"
+
+
+def test_init():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/empty.json")
+    assert repo.filename == f"{TESTS_DATA_DIR}/empty.json"
+
+
+def test_load_from_file_non_existent():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/nonexistent.json")
+    assert repo.games == []
+
+
+def test_load_from_file_empty():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/empty.json")
+    assert repo.games == []
+
+
+def test_load_from_file_invalid():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/invalid.json")
+    assert repo.games == []
+
+
+def test_load_from_file_valid():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/valid.json")
+    assert repo.games == [
+        {
+            "date": "1970-01-01",
+            "id": 0,
+            "score": 1
+        }
+    ]
+
+
+def test_save_to_file_nonexistent():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/nonexistent.json")
+    # Overwrite
+    repo.games = [{"date": "1970-01-01", "id": 0, "score": 5}]
+
+    # File does not exist
+    assert not repo.save_to_file()
+
+
+def test_save_to_file_success():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
+
+    # Overwrite
+    repo.games = [{"date": "1970-01-01", "id": 0, "score": 5}]
+
+    # Make sure we were successful
+    assert repo.save_to_file()
+
+    # Open again
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
+    assert repo.games == [{"date": "1970-01-01", "id": 0, "score": 5}]
