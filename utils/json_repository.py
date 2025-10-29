@@ -7,24 +7,23 @@ from typing import Any
 
 class JsonRepository:
     """
-    TODO
     Handles CRUD operations on a JSON file.
 
     Methods:
     
-    [x] File I/O:
-        - [x] load_from_file()          READ
-        - [x] save_to_file()            CREATE
+        File I/O:
+            - load_from_file()          READ
+            - save_to_file()            CREATE
 
-    Operations on data:
-        - [x] add(game)                 CREATE
-        - [x] delete(id)                DELETE
-        - update(id)                    UPDATE
+        Operations on data:
+            - add(game)                 CREATE
+            - delete(id)                DELETE
+            - update(id)                UPDATE
 
-    Getters:
-        - [x] get(id)                   READ
-        - [x] get_all()                 READ
-        - [x] get_new_id()              READ
+        Getters:
+            - get(id)                   READ
+            - get_all()                 READ
+            - get_new_id()              READ
     """
 
     def __init__(self, filename: str):
