@@ -70,9 +70,12 @@ class JsonRepository:
         ...
     
 
-    def get_all(self):
-        # TODO
-        ...
+    def get_all(self) -> list | list[dict[str, Any]]:
+        """Return `self.games` or an empty list if no `self.games`."""
+        if not self.games or len(self.games) == 0:
+            return []
+        
+        return self.games
     
     def get_new_id(self) -> int:
         """Return 1 + highest game id, or 0 if no `self.games`."""
