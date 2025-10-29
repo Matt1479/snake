@@ -55,3 +55,40 @@ def test_save_to_file_success():
     # Open again
     repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
     assert repo.games == [{"date": "1970-01-01", "id": 0, "score": 5}]
+
+
+def test_add():
+    # TODO
+    ...
+
+
+def test_delete():
+    # TODO
+    ...
+
+
+def test_update():
+    # TODO
+    ...
+
+
+def test_get():
+    # TODO
+    ...
+
+
+def test_get_all():
+    # TODO
+    ...
+
+
+def test_get_new_id():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
+
+    # Overwrite
+    repo.games = [
+        {"date": "1970-01-01", "id": 0, "score": 5},
+        {"date": "1970-01-02", "id": 1, "score": 10}
+    ]
+
+    assert repo.get_new_id() == 2
