@@ -92,8 +92,11 @@ def test_add():
 
 
 def test_delete():
-    # TODO
-    ...
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
+    assert repo.games == [{"date": "1970-01-01", "id": 0, "score": 5}]
+
+    repo.delete(id=0)
+    assert repo.games == []
 
 
 def test_update():
