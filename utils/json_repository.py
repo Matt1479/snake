@@ -22,7 +22,7 @@ class JsonRepository:
 
     Getters:
         - get(id)                       READ
-        - get_all()                     READ
+        - [x] get_all()                 READ
         - [x] get_new_id()              READ
     """
 
@@ -65,10 +65,9 @@ class JsonRepository:
         # TODO
         ...
     
-    def get(self):
-        # TODO
-        ...
-    
+    def get(self, id: int) -> dict[str, Any] | None:
+        """Return `game` if it exists, else None."""
+        return self.games[id] if len(self.games) - 1 >= id else None
 
     def get_all(self) -> list | list[dict[str, Any]]:
         """Return `self.games` or an empty list if no `self.games`."""
