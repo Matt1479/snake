@@ -117,7 +117,7 @@ def test_update_valid():
     repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
     assert repo.games == [{"date": "1970-01-01", "id": 0, "score": 5}]
 
-    assert repo.update(0, 10) == {"date": "1970-01-01", "id": 0, "score": 5}
+    assert repo.update(0, 10) == {"date": "1970-01-01", "id": 0, "score": 10}
 
 
 def test_get_returns_none():
