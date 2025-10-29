@@ -72,9 +72,16 @@ def test_update():
     ...
 
 
-def test_get():
-    # TODO
-    ...
+def test_get_none():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
+
+    assert repo.get(10) is None
+
+
+def test_get_dictionary():
+    repo = JsonRepository(f"{TESTS_DATA_DIR}/saves.json")
+
+    assert repo.get(0) == {"date": "1970-01-01", "id": 0, "score": 5}
 
 
 def test_get_all_returns_empty_list():
