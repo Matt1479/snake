@@ -149,10 +149,21 @@ def main():
                 Message.render(
                     header="High Scores",
                     body=[
-                        tabulate(repo.games, headers="keys", tablefmt="grid"),
+                        tabulate(
+                            # Sort by score
+                            sorted(
+                                repo.games,
+                                key=lambda g: (
+                                    g["score"] if isinstance(g, dict) else 0
+                                ),
+                                reverse=True,
+                            ),
+                            headers="keys",
+                            tablefmt="grid",
+                        ),
                         "",
-                        "Press Enter to return to the main menu"
-                    ]
+                        "Press Enter to return to the main menu",
+                    ],
                 )
                 # Wait for input, e.g. enter
                 input()
