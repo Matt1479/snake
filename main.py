@@ -143,9 +143,10 @@ def main():
             case _:
                 print("Invalid option.")
 
-    # Add & Save
-    repo.add(game.score)
-    repo.save_to_file()
+    if game.score > 0:
+        # Add & Save
+        repo.add(game.score)
+        repo.save_to_file()
 
     # Print exit message
     Message.render(
