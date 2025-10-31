@@ -119,6 +119,11 @@ def main():
 
                 game.play()
 
+                if game.score > 0:
+                    # Add & Save
+                    repo.add(game.score)
+                    repo.save_to_file()
+
                 if game.player.key_pressed == InputChar.ESC.value:
                     break
 
@@ -131,6 +136,17 @@ def main():
                         "Press Enter to return to the main menu"
                     ]
                 )
+
+                # Reset game state
+                game.score = 0
+                game.board.snake = Snake(
+                    [
+                        (settings.mid_x() - 1, settings.mid_y()),
+                        (settings.mid_x(), settings.mid_y()),
+                    ],
+                    Direction.RIGHT,
+                )
+
                 # Wait for input, e.g. enter
                 input()
             
@@ -151,11 +167,6 @@ def main():
             
             case _:
                 print("Invalid option.")
-
-    if game.score > 0:
-        # Add & Save
-        repo.add(game.score)
-        repo.save_to_file()
 
     # Print exit message
     Message.render(
