@@ -1,3 +1,4 @@
 easy-getch
 pyfiglet
+pytest
 tabulate
