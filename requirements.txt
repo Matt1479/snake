@@ -1,0 +1,3 @@
+easy-getch
+pyfiglet
+tabulate
