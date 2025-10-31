@@ -6,6 +6,7 @@ from snake.enums import Direction, InputChar
 from snake.game import Game
 from snake.player import Player
 from snake.snake import Snake
+from tabulate import tabulate
 from utils.json_repository import JsonRepository
 from utils.message import Message
 from utils.settings import Settings
@@ -134,8 +135,16 @@ def main():
                 input()
             
             case "v":
-                # TODO: View high-score leaderboard
-                ...
+                Message.render(
+                    header="High Scores",
+                    body=[
+                        tabulate(repo.games, headers="keys", tablefmt="grid"),
+                        "",
+                        "Press Enter to return to the main menu"
+                    ]
+                )
+                # Wait for input, e.g. enter
+                input()
             
             case "e":
                 break
