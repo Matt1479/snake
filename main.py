@@ -12,15 +12,6 @@ from utils.message import Message
 from utils.settings import Settings
 
 
-MENU_OPTIONS = {
-    "start": {
-        "s": "Start game",
-        "v": "View high-score leaderboard",
-        "e": "Exit"
-    }
-}
-
-
 def main():
     # Initialize argparse.ArgumentParser
     parser = argparse.ArgumentParser(
@@ -96,7 +87,11 @@ def main():
         Message.render(
             header="Main Menu",
             head="Options",
-            body=MENU_OPTIONS["start"]
+            body={
+                "s": "Start game",
+                "v": "View high-score leaderboard",
+                "e": "Exit"
+            }
         )
 
         # Get input from the user and make a decision based on it
