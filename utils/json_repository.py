@@ -40,7 +40,6 @@ class JsonRepository:
                 # Convert (deserialize) `f` (file containing JSON document) to a Python object
                 return json.load(f)
             except json.JSONDecodeError:
-                print("Not a valid JSON document.")
                 return []
     
     def save_to_file(self) -> bool:
