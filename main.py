@@ -6,6 +6,7 @@ from snake.enums import Direction, InputChar
 from snake.game import Game
 from snake.player import Player
 from snake.snake import Snake
+from utils.json_repository import JsonRepository
 from utils.message import Message
 from utils.settings import Settings
 
@@ -61,6 +62,9 @@ def main():
         width=args.width,
         seed=args.seed
     )
+
+    # Initialize JsonRepository (handles file IO)
+    repo: JsonRepository = JsonRepository(args.save)
 
     # Initialize Game, Board, Player
     game: Game = Game(
@@ -138,7 +142,11 @@ def main():
             
             case _:
                 print("Invalid option.")
-    
+
+    # Add & Save
+    repo.add(game.score)
+    repo.save_to_file()
+
     # Print exit message
     Message.render(
         header="Goodbye !",
